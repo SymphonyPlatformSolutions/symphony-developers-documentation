@@ -100,7 +100,7 @@
 * [What's New](ai-studio/whats-new.md)
 * [AI Agents](ai-studio/ai-agents.md)
 * [AI Agent Studio](ai-studio/ai-agent-studio/README.md)
-  * [Connect your MCP server: Admin Guide](ai-studio/ai-agent-studio/connect-your-mcp-server-admin-guide/README.md)
+  * [Connect your MCP server Admin Guide](ai-studio/ai-agent-studio/connect-your-mcp-server-admin-guide/README.md)
     * [MCP server configuration examples](ai-studio/ai-agent-studio/connect-your-mcp-server-admin-guide/mcp-server-configuration-examples.md)
   * [Connect your MCP Server User Guide](ai-studio/ai-agent-studio/connect-your-mcp-server-user-guide.md)
   * [Connect your AI provider](ai-studio/ai-agent-studio/connect-your-ai-provider.md)
