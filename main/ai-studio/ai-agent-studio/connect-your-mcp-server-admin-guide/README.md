@@ -1,17 +1,19 @@
-# Connect your MCP server
+---
+description: >-
+  For Connector Managers (admins). Set up an MCP server once: create the
+  connector, attach it to an agent and verify it. Users then connect their own
+  account- refer to the User guide.
+---
+
+# Connect your MCP server: Admin Guide
 
 ## Overview
 
 An MCP server gives an AI agent extra tools, such as searching a knowledge base or creating Jira tickets. Before an agent can use those tools, Symphony needs to know the server’s address and how to sign in to it. You store both once as a **connector** in Connection Vault, then attach the connector to an agent.
 
-Setup has two parts:
-
-* **Admin, once:** A user with the **Connector Manager** role must log in to the Admin Portal to create the connector, attach it to an agent, and verify it (steps 1 to 4).
-* **Each user, OAuth only:** Connect their own account (step 5).
-
 {% stepper %}
 {% step %}
-### Choose an authentication method
+### Step 1: Choose an authentication method
 
 Check the MCP server provider’s documentation to see how it expects clients to sign in, then pick the matching row.
 
@@ -27,13 +29,13 @@ An API key is the simplest option, but it is a long-lived secret you have to sto
 
 #### **Manual vs Dynamic**
 
-Both are OAuth, so the sign-in flow is the same. The difference is how Symphony gets its client credentials. With Manual, you register the app and enter the credentials. With Dynamic, Symphony does the registration. If the provider supports it, Dynamic is less setup.
+Both methods are OAuth, therefore the sign in flow is the same. The difference is how Symphony gets its client credentials. With Manual, you register the app and enter the credentials. With Dynamic, Symphony does the registration. If the provider supports it, the Dynamic option requires less setup.
 
-OAuth 2.1 is used, so [PKCE (S256)](https://datatracker.ietf.org/doc/html/rfc7636) is always enforced. You don’t need to configure it.
+OAuth 2.1 is used, so [PKCE (S256)](https://datatracker.ietf.org/doc/html/rfc7636) is always enforced, and you don’t need to configure it.
 {% endstep %}
 
 {% step %}
-### Create the connector
+### Step 2: Create the connector
 
 1. Log in to the Symphony Messaging Admin Portal as a **Connector Manager**.
 2. Go to **Company Settings** > **Connection Vault**.
@@ -66,7 +68,7 @@ The `authorization` property sets the authentication scheme, which is the word t
 * `Basic`: for a Base64-encoded `username:password` or `email:api_token` pair.
 * Custom: any other value your provider requires.
 
-<figure><img src="../../../.gitbook/assets/image (102).png" alt="" width="563"><figcaption></figcaption></figure>
+<div data-with-frame="true"><figure><img src="../../../.gitbook/assets/image (102).png" alt="" width="563"><figcaption></figcaption></figure></div>
 
 <details>
 
@@ -79,7 +81,7 @@ The `authorization` property sets the authentication scheme, which is the word t
 
 For Atlassian Basic authentication, Base64-encode `email:api_token` first, then enter the result as the secret.
 
-<figure><img src="../../../.gitbook/assets/image (112).png" alt="" width="563"><figcaption></figcaption></figure>
+<div data-with-frame="true"><figure><img src="../../../.gitbook/assets/image (112).png" alt="" width="563"><figcaption></figcaption></figure></div>
 
 </details>
 
@@ -112,13 +114,13 @@ Use this when the provider supports Dynamic Client Registration.
 3. Enter the MCP server **Base URL**.
 4. Add any provider-specific properties.
 
-<figure><img src="../../../.gitbook/assets/image (111).png" alt="" width="563"><figcaption></figcaption></figure>
+<div data-with-frame="true"><figure><img src="../../../.gitbook/assets/image (111).png" alt="" width="563"><figcaption></figcaption></figure></div>
 
 </details>
 {% endstep %}
 
 {% step %}
-### Attach the MCP Server to an agent
+### Step 3: Attach the MCP Server to an agent
 
 1. Open the agent in **AI Agent Studio**.
 
@@ -130,31 +132,17 @@ Use this when the provider supports Dynamic Client Registration.
 {% endstep %}
 
 {% step %}
-### Verify the connection
+### Step 4: Verify the connection
 
-How you verify the connection depends on the authentication type. Either way, a **Connector Manager** configures the connector in **Admin Portal** > **Connection Vault**. What happens next differs.
+How you verify the connection depends on the authentication type. Either way, a Connector Manager configures the connector in the Symphony Messaging Admin Portal > **Connection Vault**.
 
-|                   | **API key**                                    | **OAuth (Manual and Dynamic)**                                                                                          |
-| ----------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| **Configured by** | A Connector Manager, in Connection Vault       | A Connector Manager, in Connection Vault                                                                                |
-| **Who connects**  | No one. The connector is global and read-only. | Each user connects their own account.                                                                                   |
-| **Where**         | Nothing to do                                  | In Symphony, open the agent's application window (titled “**Agent Configuration**”), then go to the Authentication tab. |
+|               | API key                                        | OAuth (Manual and Dynamic)                                 |
+| ------------- | ---------------------------------------------- | ---------------------------------------------------------- |
+| Configured by | A Connector Manager, in Connection Vault       | A Connector Manager, in Connection Vault                   |
+| Who connects  | No one. The connector is global and read-only. | Each user connects their own account (see the User guide). |
+| What you do   | Check that the connector shows as connected.   | Share the User guide with your users.                      |
 
-Confirm the connection for your type:
-
-* **API Key connectors:** Check that the connector shows as connected.
-
-<figure><img src="../../../.gitbook/assets/image (119).png" alt="" width="563"><figcaption></figcaption></figure>
-
-* **All OAuth connectors:** Connect in **Agent Configuration** > **Application**.
-
-<figure><img src="../../../.gitbook/assets/image (115).png" alt="" width="563"><figcaption></figcaption></figure>
-
-<figure><img src="../../../.gitbook/assets/image (116).png" alt="" width="563"><figcaption></figcaption></figure>
-
-<figure><img src="../../../.gitbook/assets/image (117).png" alt="" width="563"><figcaption></figcaption></figure>
-
-<figure><img src="../../../.gitbook/assets/image (118).png" alt="" width="563"><figcaption></figcaption></figure>
+Then:
 
 * Check that the expected MCP tools are available.
 * Verify the Authorization header format for API Key connectors.
@@ -163,19 +151,14 @@ Confirm the connection for your type:
 A new connector may take up to 5 minutes to appear in AI Studio. Configuration updates may take up to 10 minutes to take effect.
 {% endhint %}
 {% endstep %}
+{% endstepper %}
 
-{% step %}
 ### Troubleshooting
 
 | Issue                     | What to check                                      |
 | ------------------------- | -------------------------------------------------- |
 | Connector not visible     | Reader permissions and configuration delay         |
-| `401 Unauthorized`        | Secret, authorization format, or OAuth credentials |
-| `403 Forbidden`           | Token permissions and scopes                       |
+| 401 Unauthorized          | Secret, authorization format, or OAuth credentials |
+| 403 Forbidden             | Token permissions and scopes                       |
 | No tools available        | Base URL, endpoint path and server availability    |
 | OAuth authorization fails | Client registration, redirect domain and scopes    |
-
-
-{% endstep %}
-{% endstepper %}
-
